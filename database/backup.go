@@ -12,11 +12,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/admin8800/s-ui/cmd/migration"
-	"github.com/admin8800/s-ui/config"
-	"github.com/admin8800/s-ui/database/model"
-	"github.com/admin8800/s-ui/logger"
-	"github.com/admin8800/s-ui/util/common"
+	"github.com/liandu2024/s-ui/cmd/migration"
+	"github.com/liandu2024/s-ui/config"
+	"github.com/liandu2024/s-ui/database/model"
+	"github.com/liandu2024/s-ui/logger"
+	"github.com/liandu2024/s-ui/util/common"
 
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"

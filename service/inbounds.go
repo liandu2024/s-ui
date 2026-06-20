@@ -6,10 +6,10 @@ import (
 	"os"
 	"strings"
 
-	"github.com/admin8800/s-ui/database"
-	"github.com/admin8800/s-ui/database/model"
-	"github.com/admin8800/s-ui/util"
-	"github.com/admin8800/s-ui/util/common"
+	"github.com/liandu2024/s-ui/database"
+	"github.com/liandu2024/s-ui/database/model"
+	"github.com/liandu2024/s-ui/util"
+	"github.com/liandu2024/s-ui/util/common"
 
 	"gorm.io/gorm"
 )

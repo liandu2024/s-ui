@@ -3,9 +3,9 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/admin8800/s-ui/config"
-	"github.com/admin8800/s-ui/database"
-	"github.com/admin8800/s-ui/service"
+	"github.com/liandu2024/s-ui/config"
+	"github.com/liandu2024/s-ui/database"
+	"github.com/liandu2024/s-ui/service"
 )
 
 func resetAdmin() {

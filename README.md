@@ -106,7 +106,7 @@ curl -fsSL https://get.docker.com | sh
 ```shell
 services:
   s-ui:
-    image: ghcr.io/admin8800/s-ui
+    image: ghcr.io/liandu2024/s-ui
     container_name: s-ui
     hostname: "s-ui"
     network_mode: host
@@ -128,13 +128,13 @@ docker run -itd \
     -v $PWD/cert/:/root/cert/ \
     --name s-ui \
     --restart=unless-stopped \
-    ghcr.io/admin8800/s-ui
+    ghcr.io/liandu2024/s-ui
 ```
 
 > 自行构建镜像
 
 ```shell
-git clone https://github.com/admin8800/s-ui
+git clone https://github.com/liandu2024/s-ui
 docker build -t s-ui .
 ```
 

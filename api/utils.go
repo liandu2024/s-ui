@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/admin8800/s-ui/logger"
+	"github.com/liandu2024/s-ui/logger"
 
 	"github.com/gin-gonic/gin"
 )

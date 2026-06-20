@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/admin8800/s-ui/database"
-	"github.com/admin8800/s-ui/database/model"
-	"github.com/admin8800/s-ui/service"
-	"github.com/admin8800/s-ui/util"
+	"github.com/liandu2024/s-ui/database"
+	"github.com/liandu2024/s-ui/database/model"
+	"github.com/liandu2024/s-ui/service"
+	"github.com/liandu2024/s-ui/util"
 )
 
 const defaultJson = `

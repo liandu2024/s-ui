@@ -1,8 +1,8 @@
 package cronjob
 
 import (
-	"github.com/admin8800/s-ui/database"
-	"github.com/admin8800/s-ui/logger"
+	"github.com/liandu2024/s-ui/database"
+	"github.com/liandu2024/s-ui/logger"
 )
 
 type WALCheckpointJob struct{}

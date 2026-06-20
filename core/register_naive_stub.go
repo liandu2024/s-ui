@@ -3,7 +3,7 @@
 package core
 
 import (
-	"github.com/admin8800/s-ui/logger"
+	"github.com/liandu2024/s-ui/logger"
 	"github.com/sagernet/sing-box/adapter/outbound"
 )
 

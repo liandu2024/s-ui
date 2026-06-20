@@ -9,11 +9,11 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/admin8800/s-ui/config"
-	"github.com/admin8800/s-ui/logger"
-	"github.com/admin8800/s-ui/middleware"
-	"github.com/admin8800/s-ui/network"
-	"github.com/admin8800/s-ui/service"
+	"github.com/liandu2024/s-ui/config"
+	"github.com/liandu2024/s-ui/logger"
+	"github.com/liandu2024/s-ui/middleware"
+	"github.com/liandu2024/s-ui/network"
+	"github.com/liandu2024/s-ui/service"
 
 	"github.com/gin-gonic/gin"
 )

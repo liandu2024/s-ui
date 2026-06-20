@@ -4,8 +4,8 @@ import (
 	"sort"
 	"time"
 
-	"github.com/admin8800/s-ui/database"
-	"github.com/admin8800/s-ui/database/model"
+	"github.com/liandu2024/s-ui/database"
+	"github.com/liandu2024/s-ui/database/model"
 
 	"gorm.io/gorm"
 )

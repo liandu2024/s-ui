@@ -6,11 +6,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/admin8800/s-ui/core"
-	"github.com/admin8800/s-ui/database"
-	"github.com/admin8800/s-ui/database/model"
-	"github.com/admin8800/s-ui/logger"
-	"github.com/admin8800/s-ui/util/common"
+	"github.com/liandu2024/s-ui/core"
+	"github.com/liandu2024/s-ui/database"
+	"github.com/liandu2024/s-ui/database/model"
+	"github.com/liandu2024/s-ui/logger"
+	"github.com/liandu2024/s-ui/util/common"
 )
 
 var (

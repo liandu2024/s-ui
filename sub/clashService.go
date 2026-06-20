@@ -3,9 +3,9 @@ package sub
 import (
 	"strings"
 
-	"github.com/admin8800/s-ui/logger"
-	"github.com/admin8800/s-ui/service"
-	"github.com/admin8800/s-ui/util"
+	"github.com/liandu2024/s-ui/logger"
+	"github.com/liandu2024/s-ui/service"
+	"github.com/liandu2024/s-ui/util"
 
 	"gopkg.in/yaml.v3"
 )
