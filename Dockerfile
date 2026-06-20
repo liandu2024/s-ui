@@ -1,48 +1,33 @@
-FROM --platform=$BUILDPLATFORM node:alpine AS front-builder
-WORKDIR /app
-COPY frontend/ ./
-RUN npm install && npm run build
+FROM alpine
 
-FROM golang:1.25-alpine AS backend-builder
-WORKDIR /app
 ARG TARGETARCH
 ARG TARGETVARIANT
-ENV CGO_ENABLED=1
-ENV CGO_CFLAGS="-D_LARGEFILE64_SOURCE"
-ENV GOARCH=$TARGETARCH
+ARG VERSION=v1.4.1
+ARG REPO=liandu2024/s-ui
 
-RUN apk update && apk add --no-cache \
-    gcc \
-    musl-dev \
-    libc-dev \
-    make \
-    git \
-    wget \
-    unzip \
-    bash \
-    curl
-
-ENV CC=gcc
-
-RUN CRONET_ARCH="$TARGETARCH" && \
-    CRONET_URL="https://github.com/SagerNet/cronet-go/releases/latest/download/libcronet-linux-${CRONET_ARCH}.so"; \
-    echo "Downloading $CRONET_URL" && \
-    wget -q -O ./libcronet.so "$CRONET_URL" && \
-    chmod 755 ./libcronet.so
-
-COPY . .
-COPY --from=front-builder /app/dist/ /app/web/html/
-
-RUN if [ "$TARGETARCH" = "arm" ]; then export GOARM=7; [ "$TARGETVARIANT" = "v6" ] && export GOARM=6; fi; \
-    go build -ldflags="-w -s" \
-    -tags "with_quic,with_grpc,with_utls,with_acme,with_gvisor,with_naive_outbound,with_purego,with_tailscale" \
-    -o sui main.go
-
-FROM alpine
 ENV TZ=Asia/Shanghai
 WORKDIR /app
-RUN set -ex && apk add --no-cache --upgrade bash tzdata ca-certificates nftables
-COPY --from=backend-builder /app/sui /app/libcronet.so /app/
+
+RUN set -ex; \
+    apk add --no-cache --upgrade bash tzdata ca-certificates nftables curl tar; \
+    case "${TARGETARCH}/${TARGETVARIANT}" in \
+      amd64/*) SUI_PLATFORM="amd64" ;; \
+      arm64/*) SUI_PLATFORM="arm64" ;; \
+      arm/v7) SUI_PLATFORM="armv7" ;; \
+      arm/v6) SUI_PLATFORM="armv6" ;; \
+      arm/v5) SUI_PLATFORM="armv5" ;; \
+      386/*) SUI_PLATFORM="386" ;; \
+      s390x/*) SUI_PLATFORM="s390x" ;; \
+      *) echo "unsupported platform: ${TARGETARCH}/${TARGETVARIANT}" >&2; exit 1 ;; \
+    esac; \
+    ASSET_URL="https://github.com/${REPO}/releases/download/${VERSION}/s-ui-linux-${SUI_PLATFORM}.tar.gz"; \
+    echo "Downloading ${ASSET_URL}"; \
+    curl -fsSL "${ASSET_URL}" -o /tmp/s-ui.tar.gz; \
+    tar -xzf /tmp/s-ui.tar.gz -C /tmp; \
+    cp /tmp/s-ui/sui /app/sui; \
+    chmod +x /app/sui; \
+    rm -rf /tmp/s-ui /tmp/s-ui.tar.gz
+
 COPY entrypoint.sh /app/
 RUN chmod +x /app/entrypoint.sh
 ENTRYPOINT [ "./entrypoint.sh" ]
